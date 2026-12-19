@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b14">
+  <title>FARM//OS — управление фермой GPU</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="FARM OS">
+      <span class="brand-mark">F//</span>
+      <span>FARM<small>OS</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Разделы панели">
+      <a href="#overview">Обзор</a>
+      <a href="#rack">3D ферма</a>
+      <a href="#gpus">GPU</a>
+      <a href="#settings">Настройки</a>
+    </nav>
+    <div class="header-actions">
+      <span id="connection-badge" class="badge badge-wait">Подключение</span>
+      <button id="token-button" class="button button-ghost button-small" type="button" hidden>Токен</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">WINDOWS GPU CONTROL</p>
+        <h1>Ферма под<br><span>полным контролем</span></h1>
+        <p class="lead">Панель для своей фермы из 8 видеокарт: мониторинг, автотюнинг, пул и процессоры майнеров в одном месте.</p>
+        <div class="hero-actions">
+          <button id="autotune-button" class="button button-primary" type="button">Автонастройка</button>
+          <button id="detect-button" class="button button-ghost" type="button">Определить GPU</button>
+        </div>
+        <div id="demo-banner" class="notice" hidden>
+          <strong>Демо-режим.</strong> Реальный запуск майнеров заблокирован до ручного включения в config/farm.json.
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Анимированная иллюстрация видеокарты">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <svg class="gpu-illustration" viewBox="0 0 520 340" role="img" aria-label="3D видеокарта с вращающимися вентиляторами">
+          <defs>
+            <linearGradient id="cardBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#26344d"/>
+              <stop offset="0.5" stop-color="#111a2b"/>
+              <stop offset="1" stop-color="#080d17"/>
+            </linearGradient>
+            <linearGradient id="cardEdge" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#55f6c4"/>
+              <stop offset="0.5" stop-color="#4aa8ff"/>
+              <stop offset="1" stop-color="#a779ff"/>
+            </linearGradient>
+            <radialGradient id="fanGlow">
+              <stop offset="0" stop-color="#55f6c4" stop-opacity="0.8"/>
+              <stop offset="1" stop-color="#55f6c4" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path d="M68 92 L410 48 L474 112 L438 272 L96 302 L42 224 Z" fill="url(#cardBody)" stroke="url(#cardEdge)" stroke-width="3"/>
+          <path d="M68 92 L410 48 L438 72 L96 120 Z" fill="#33425c" opacity="0.65"/>
+          <path d="M96 302 L438 272 L438 292 L96 322 Z" fill="#05080e" stroke="#33425c"/>
+          <g class="svg-fan" transform="translate(160 190)">
+            <circle r="68" fill="#070c15" stroke="#3b4d68" stroke-width="5"/>
+            <circle r="58" fill="url(#fanGlow)" opacity="0.25"/>
+            <g class="fan-blades">
+              <path d="M0 -8 C22 -58 54 -48 46 -18 C40 4 18 10 0 8 Z" fill="#4aa8ff" opacity="0.8"/>
+              <path d="M0 -8 C22 -58 54 -48 46 -18 C40 4 18 10 0 8 Z" fill="#55f6c4" opacity="0.65" transform="rotate(120)"/>
+              <path d="M0 -8 C22 -58 54 -48 46 -18 C40 4 18 10 0 8 Z" fill="#a779ff" opacity="0.65" transform="rotate(240)"/>
+            </g>
+            <circle r="13" fill="#111a2b" stroke="#55f6c4" stroke-width="3"/>
+          </g>
+          <g class="svg-fan svg-fan-delay" transform="translate(330 166)">
+            <circle r="68" fill="#070c15" stroke="#3b4d68" stroke-width="5"/>
+            <circle r="58" fill="url(#fanGlow)" opacity="0.25"/>
+            <g class="fan-blades">
+              <path d="M0 -8 C22 -58 54 -48 46 -18 C40 4 18 10 0 8 Z" fill="#4aa8ff" opacity="0.8"/>
+              <path d="M0 -8 C22 -58 54 -48 46 -18 C40 4 18 10 0 8 Z" fill="#55f6c4" opacity="0.65" transform="rotate(120)"/>
+              <path d="M0 -8 C22 -58 54 -48 46 -18 C40 4 18 10 0 8 Z" fill="#a779ff" opacity="0.65" transform="rotate(240)"/>
+            </g>
+            <circle r="13" fill="#111a2b" stroke="#55f6c4" stroke-width="3"/>
+          </g>
+          <path d="M112 266 L398 240" stroke="url(#cardEdge)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="442" cy="102" r="7" fill="#55f6c4" class="status-pulse"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Сводка по ферме">
+      <article class="stat-card">
+        <span>GPU онлайн</span>
+        <strong id="stat-online">—</strong>
+        <small id="stat-gpu-count">из 8</small>
+      </article>
+      <article class="stat-card">
+        <span>Средняя температура</span>
+        <strong id="stat-temperature">—</strong>
+        <small>цель автотюнинга 75 °C</small>
+      </article>
+      <article class="stat-card">
+        <span>Энергопотребление</span>
+        <strong id="stat-power">—</strong>
+        <small>суммарно по GPU</small>
+      </article>
+      <article class="stat-card">
+        <span>Оценка-hashrate</span>
+        <strong id="stat-hashrate">—</strong>
+        <small>расчётный показатель</small>
+      </article>
+    </section>
+
+    <section id="rack" class="panel section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">3D ОБЗОР</p>
+          <h2>Стойка фермы</h2>
+        </div>
+        <span id="rack-source" class="badge">демо</span>
+      </div>
+      <div class="rack-scene">
+        <div id="rack-visual" class="rack" aria-label="3D визуализация видеокарт"></div>
+      </div>
+      <p class="hint">Нажмите на карту в стойке, чтобы перейти к её настройкам.</p>
+    </section>
+
+    <section id="gpus" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">УПРАВЛЕНИЕ</p>
+          <h2>Видеокарты</h2>
+        </div>
+        <button id="refresh-button" class="button button-ghost button-small" type="button">Обновить</button>
+      </div>
+      <div id="gpu-grid" class="gpu-grid"></div>
+    </section>
+
+    <section id="settings" class="panel section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ПУЛ И ФЕРМА</p>
+          <h2>Настройки подключения</h2>
+        </div>
+      </div>
+      <form id="settings-form" class="settings-form">
+        <div class="form-grid">
+          <label>Название фермы<input id="farm-name" name="farmName" maxlength="80" autocomplete="off"></label>
+          <label>Worker name<input id="farm-worker" name="farmWorker" maxlength="64" autocomplete="off"></label>
+          <label>Pool URL<input id="mining-pool" name="pool" maxlength="256" placeholder="stratum+tcp://pool.example:3333" autocomplete="off"></label>
+          <label>Wallet<input id="mining-wallet" name="wallet" type="password" maxlength="256" placeholder="Оставьте пустым, чтобы не менять" autocomplete="off"></label>
+          <label>Coin<input id="mining-coin" name="coin" maxlength="32" autocomplete="off"></label>
+          <label>Algorithm<input id="mining-algorithm" name="algorithm" maxlength="64" autocomplete="off"></label>
+          <label class="wide">Путь к майнеру<input id="mining-path" name="minerPath" maxlength="500" placeholder="C:\miners\miner.exe" autocomplete="off"></label>
+          <label class="wide">Шаблон аргументов<textarea id="mining-template" name="commandTemplate" rows="3" maxlength="1000" spellcheck="false"></textarea></label>
+        </div>
+        <div class="form-actions">
+          <span id="wallet-status" class="hint"></span>
+          <button class="button button-primary" type="submit">Сохранить настройки</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel section autotune-panel">
+      <div>
+        <p class="eyebrow">АВТОТЮНИНГ</p>
+        <h2>Цель по температуре</h2>
+        <p class="hint">Система снизит intensity и power limit при перегреве, а при запасе по температуре слегка поднимет intensity.</p>
+      </div>
+      <div class="autotune-controls">
+        <label for="target-temperature">Цель: <output id="target-output" for="target-temperature">75</output> °C</label>
+        <input id="target-temperature" type="range" min="60" max="85" value="75">
+        <button id="apply-autotune" class="button button-secondary" type="button">Применить автотюнинг</button>
+      </div>
+    </section>
+
+    <section class="panel section miner-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ПРОЦЕССЫ</p>
+          <h2>Майнеры</h2>
+        </div>
+        <span id="miner-count" class="badge">0 запущено</span>
+      </div>
+      <div class="miner-actions">
+        <button id="start-miners" class="button button-primary" type="button">Запустить</button>
+        <button id="stop-miners" class="button button-danger" type="button">Остановить</button>
+        <button id="restart-miners" class="button button-ghost" type="button">Перезапустить</button>
+      </div>
+      <div id="miner-processes" class="process-list">
+        <p class="hint">Процессы не запущены</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FARM//OS работает только с вашим оборудованием. Не используйте панель для майнинга на чужих устройствах.</p>
+    <p>Бинари майнеров не включены. Настройте пул, wallet и путь к своей программе вручную.</p>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

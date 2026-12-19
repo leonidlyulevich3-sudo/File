@@ -1,0 +1,15 @@
+{
+  "name": "farm-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Локальный дашборд и автоконфигуратор фермы GPU для Windows",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server/index.js && node --check server/app.js && node --check server/config.js && node --check server/hardware.js && node --check server/tuning.js && node --check server/miners.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

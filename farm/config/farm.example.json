@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "farm": {
+    "name": "Моя ферма",
+    "worker": "rig-01"
+  },
+  "mining": {
+    "pool": "",
+    "wallet": "",
+    "coin": "ETH",
+    "algorithm": "ETHASH",
+    "minerPath": "",
+    "commandTemplate": "--pool \"{pool}\" --wallet \"{wallet}\" --worker \"{worker}\" --gpu {gpu} --intensity {intensity} --fan {fan}"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8787,
+    "demoMode": true
+  },
+  "gpus": [
+    {
+      "id": "0",
+      "name": "GPU 1",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    },
+    {
+      "id": "1",
+      "name": "GPU 2",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    },
+    {
+      "id": "2",
+      "name": "GPU 3",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    },
+    {
+      "id": "3",
+      "name": "GPU 4",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    },
+    {
+      "id": "4",
+      "name": "GPU 5",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    },
+    {
+      "id": "5",
+      "name": "GPU 6",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    },
+    {
+      "id": "6",
+      "name": "GPU 7",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    },
+    {
+      "id": "7",
+      "name": "GPU 8",
+      "vendor": "unknown",
+      "enabled": true,
+      "intensity": 70,
+      "fanSpeed": 70,
+      "powerLimit": 100,
+      "coreOffset": 0,
+      "memoryOffset": 0
+    }
+  ],
+  "updatedAt": "2025-01-01T00:00:00.000Z"
+}
